@@ -1,0 +1,8 @@
+{
+  "name": "D'CREATIVZ Sales Assistant",
+  "description": "A professional cultural event styling sales assistant and interactive package calculator for D'CREATIVZ in Bangka Belitung.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

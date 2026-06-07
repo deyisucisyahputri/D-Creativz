@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D'CREATIVZ Penataan Acara Budaya - Bangka Belitung</title>
+  <link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Elegant Brand Header -->
+  <header class="bg-[#0f4c3a] text-white border-b border-[#c39a3b]/30 shadow-md sticky top-0 z-40 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <!-- Golden Dulang Logo Badge -->
+        <div class="bg-gradient-to-br from-[#c39a3b] to-[#a17a26] p-2.5 rounded-xl shadow-inner flex items-center justify-center transform hover:rotate-12 transition-transform duration-300">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 id="brand-title" class="text-xl sm:text-2xl font-bold tracking-wide font-serif text-amber-100">D'CREATIVZ</h1>
+          <p class="text-xs sm:text-sm text-emerald-100/90 font-medium">Penataan & Dekorasi Acara Adat Profesional • Bangka Belitung</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 flex-wrap">
+        <div class="flex items-center gap-2 text-xs sm:text-sm text-amber-200 bg-emerald-950/40 border border-amber-500/20 px-3.5 py-1.5 rounded-full shadow-inner">
+          <span class="inline-block w-2.5 h-2.5 bg-amber-500 rounded-full animate-ping mr-1"></span>
+          <span class="font-medium">Asisten Penjualan Aktif</span>
+        </div>
+        <!-- Auth Header Container -->
+        <div id="auth-header-container" class="flex items-center gap-2">
+          <button id="open-auth-modal-btn" class="text-xs bg-[#c39a3b] hover:bg-[#a17a26] text-white px-3.5 py-1.5 rounded-full font-bold shadow-sm transition-all hover:scale-105 active:scale-95 flex items-center gap-1">
+             🔑 Masuk / Daftar
+          </button>
+          <div id="logged-in-profile" class="hidden flex items-center gap-2 text-xs sm:text-sm bg-emerald-950/40 border border-amber-500/20 px-3 py-1.5 rounded-full shadow-inner">
+             <span class="font-bold text-amber-200" id="profile-greeting">Hi, Klien!</span>
+             <button id="logout-btn" class="text-[10px] bg-red-600 hover:bg-red-700 text-white px-2 py-0.5 rounded-lg font-bold transition-all ml-1">Keluar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Dashboard -->
+  <main id="main-container" class="flex-grow max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    
+    <!-- LEFT COLUMN: Cultural Catalog & Dynamic Calculator (lg:col-span-7) -->
+    <section class="lg:col-span-7 flex flex-col gap-6" id="catalog-section">
+      
+      <!-- Interactive Navigation Tabs -->
+      <nav class="bg-white border border-slate-200 rounded-2xl p-2 shadow-sm flex gap-2">
+        <button id="tab-packages" class="flex-1 py-3 px-4 rounded-xl text-sm font-semibold tracking-wide transition-all duration-200 bg-[#e6f4f0] text-[#0f4c3a] shadow-sm flex items-center justify-center gap-2">
+          <span>🏵️</span> Paket Dekorasi
+        </button>
+        <button id="tab-calculator" class="flex-1 py-3 px-4 rounded-xl text-sm font-semibold tracking-wide transition-all duration-200 hover:bg-slate-50 text-slate-600 flex items-center justify-center gap-2">
+          <span>🧮</span> Kalkulator Konsep
+        </button>
+        <button id="tab-cultural-heritage" class="flex-1 py-3 px-4 rounded-xl text-sm font-semibold tracking-wide transition-all duration-200 hover:bg-slate-50 text-slate-600 flex items-center justify-center gap-2">
+          <span>🕌</span> Info Warisan Adat
+        </button>
+      </nav>
+
+      <!-- View 1: Styling Packages Showcase -->
+      <div id="view-packages" class="space-y-6 animate-fade-in block">
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+          <h2 class="text-xl font-bold font-serif text-[#0f4c3a] mb-2 flex items-center gap-2">
+            <span>⚜️</span> Galeri & Paket Dekorasi Budaya
+          </h2>
+          <p class="text-sm text-slate-500 mb-6 font-medium">Klik pada paket pilihan mana pun untuk melihat kelayakan adat, keunggulan khusus, serta fasilitas lengkap yang didapatkan.</p>
+          
+          <!-- Package Card Grid -->
+          <div id="package-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Dynamic packages injected here by JS -->
+          </div>
+        </div>
+
+        <!-- Package Details Panel (Visible when a package is clicked) -->
+        <div id="package-details-panel" class="bg-white border border-[#c39a3b]/40 rounded-2xl p-6 shadow-md bg-gradient-to-br from-white to-amber-50/20 relative hidden">
+          <button id="close-details-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-colors focus:outline-none text-xl">✕</button>
+          <div id="package-details-content">
+            <!-- Injected dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- View 2: Concept Customizer / Pricing Calculator -->
+      <div id="view-calculator" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6 animate-fade-in hidden">
+        <div>
+          <h2 class="text-xl font-bold font-serif text-[#0f4c3a] mb-1 flex items-center gap-2">
+            <span>🧮</span> Kalkulator Anggaran & Kustomisasi Konsep
+          </h2>
+          <p class="text-sm text-slate-500">Sesuaikan paket dasar dan tentukan perlengkapan aksesoris adat tambahan untuk menghasilkan kalkulasi biaya instan secara transparan.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Selection & Options -->
+          <div class="space-y-4">
+            <div>
+              <label for="calc-package-select" class="block text-xs font-bold tracking-wide uppercase text-slate-500 mb-1.5">Pilih Paket Dasar</label>
+              <select id="calc-package-select" class="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#126b52] transition-all">
+                <!-- Injected dynamically -->
+              </select>
+            </div>
+
+            <div>
+              <label for="client-name" class="block text-xs font-bold tracking-wide uppercase text-slate-500 mb-1.5">Nama Anda</label>
+              <input type="text" id="client-name" placeholder="Contoh: Ibu Mega / Bapak Hasan" class="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#126b52]">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold tracking-wide uppercase text-slate-500 mb-2">Layanan Tambahan Tradisional Bangka Belitung</label>
+              <div id="addons-container" class="space-y-2.5">
+                <!-- Checkboxes injected dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Invoice Output Card -->
+          <div class="bg-[#0f4c3a]/5 border border-[#126b52]/10 rounded-2xl p-5 md:p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-emerald-900/10 pb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Estimasi Rincian Tagihan</span>
+                <span id="calc-date-stamp" class="text-xs text-slate-500">Juni 2026</span>
+              </div>
+              
+              <div class="space-y-2">
+                <p class="text-sm font-medium text-slate-500">Konsep Dekorasi Terpilih:</p>
+                <p id="calc-package-name" class="text-base font-bold text-[#0f4c3a]">Memuat...</p>
+                
+                <div class="text-xs text-slate-600 bg-white border border-emerald-900/5 p-3 rounded-lg divide-y divide-slate-100 max-h-40 overflow-y-auto" id="calc-addons-list">
+                  <!-- Active add-ons show here -->
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-emerald-900/10 space-y-4">
+              <div class="flex items-baseline justify-between">
+                <span class="text-sm font-bold text-slate-700">Estimasi Total Investasi:</span>
+                <span id="calc-total-price" class="text-2xl font-black text-[#0f4c3a] font-serif">IDR 0</span>
+              </div>
+
+              <button id="send-quote-to-chat-btn" class="w-full bg-[#126b52]/10 hover:bg-[#126b52]/20 text-[#126b52] py-2 px-4 rounded-xl text-xs font-bold tracking-wide transition-all active:translate-y-0.5 flex items-center justify-center gap-1.5 border border-[#126b52]/20">
+                <span>💬</span> Bahas Rencana Anggaran dengan Instan AI
+              </button>
+              <button id="book-custom-quote-btn" class="w-full bg-[#c39a3b] hover:bg-[#a17a26] text-white py-3 px-4 rounded-xl text-sm font-bold tracking-wide transition-all shadow-md active:translate-y-0.5 hover:shadow-lg flex items-center justify-center gap-2">
+                <span>📅</span> Pesan Konsep Kustom Sekarang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- View 3: Traditional Heritage & Gallery Glossary -->
+      <div id="view-heritage" class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6 animate-fade-in hidden">
+        <div>
+          <h2 class="text-xl font-bold font-serif text-[#0f4c3a] mb-2 flex items-center gap-2">
+            <span>🕌</span> Makna Filosofis Motif & Dekorasi Budaya
+          </h2>
+          <p class="text-sm text-slate-500">Penataan rancangan D'CREATIVZ memadukan warisan leluhur tradisional Bangka Belitung yang agung. Pelajari detail makna filosofis dari tiap elemen adat demi dekorasi yang lebih berkesan.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="heritage-grid">
+          <!-- Injected dynamically by JS -->
+        </div>
+
+        <!-- Callout Banner -->
+        <div class="bg-amber-50 border border-amber-200/60 p-5 rounded-2xl flex items-start gap-4">
+          <div class="text-2xl bg-amber-100 p-2 rounded-xl text-amber-700">💡</div>
+          <div>
+            <h4 class="text-sm font-bold text-amber-900">Permintaan Warisan Adat Kustom</h4>
+            <p class="text-xs text-amber-800/90 leading-relaxed mt-1">
+              Apakah Anda memiliki warisan keluarga tertentu atau ingin menampilkan kekhasan motif adat wilayah spesifik (seperti adat Belitung Pulo, Tepuk Tempilang, Mentok, dll)? Ceritakan pada asisten virtual kami di panel obrolan! D'CREATIVZ memiliki standar tinggi untuk menyesuaikan panggung sesuai silsilah adat keluarga besar Anda.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT COLUMN: Elegant AI Chat panel (lg:col-span-5) -->
+    <section class="lg:col-span-5 flex flex-col bg-white border border-slate-200 rounded-3xl shadow-sm overflow-hidden h-[600px] lg:h-auto" id="chat-panel">
+      <!-- Assistant Header Bio -->
+      <div class="bg-[#e6f4f0] border-b border-slate-200 p-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <span class="w-10 h-10 bg-gradient-to-tr from-[#126b52] to-[#c39a3b] rounded-full flex items-center justify-center text-white text-lg font-serif font-black shadow shadow-emerald-900/20">
+              D
+            </span>
+            <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white pulse-indicator"></span>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-[#0f4c3a]">Konsultan D'CREATIVZ</h3>
+            <p class="text-xs text-slate-500">Representatif Layanan Adat Profesional</p>
+          </div>
+        </div>
+        <button id="clear-chat-btn" class="text-xs font-semibold text-slate-400 hover:text-red-600 border border-slate-200/60 hover:border-red-200/60 px-2.5 py-1.5 rounded-lg bg-white shadow-sm transition-all">
+          Reset Percakapan
+        </button>
+      </div>
+
+      <!-- Chat Stream Window -->
+      <div id="chat-thread" class="flex-grow p-4 overflow-y-auto space-y-4 bg-slate-50/50">
+        <!-- Welcoming message is injected here dynamically -->
+      </div>
+
+      <!-- Quick Suggested Queries -->
+      <div class="px-4 py-2 bg-white border-t border-slate-100 flex flex-wrap gap-1.5 justify-start">
+        <button class="quick-suggest-btn text-xs bg-slate-50 hover:bg-[#e6f4f0]/60 text-slate-600 hover:text-[#0f4c3a] border border-slate-200 hover:border-[#126b52]/30 px-3 py-1.5 rounded-full transition-all">
+          🥈 Informasi Paket Silver?
+        </button>
+        <button class="quick-suggest-btn text-xs bg-slate-50 hover:bg-[#e6f4f0]/60 text-slate-600 hover:text-[#0f4c3a] border border-slate-200 hover:border-[#126b52]/30 px-3 py-1.5 rounded-full transition-all">
+          🥇 Perbandingan Gold & Premium Cultural?
+        </button>
+        <button class="quick-suggest-btn text-xs bg-slate-50 hover:bg-[#e6f4f0]/60 text-slate-600 hover:text-[#0f4c3a] border border-slate-200 hover:border-[#126b52]/30 px-3 py-1.5 rounded-full transition-all">
+          🏺 Masalah & Solusi D'CREATIVZ?
+        </button>
+      </div>
+
+      <!-- Input Bar -->
+      <form id="chat-form" class="p-3 border-t border-slate-200 flex bg-white gap-2 items-center">
+        <input type="text" id="chat-input" placeholder="Tanyakan tentang dekorasi, tari adat, piring dulang, anggaran..." required class="flex-grow bg-slate-50 text-slate-800 rounded-2xl px-4 py-3.5 text-sm border border-slate-250 focus:outline-none focus:ring-2 focus:ring-[#126b52] hover:border-slate-350 transition-all">
+        <button type="submit" id="chat-submit-btn" class="bg-[#126b52] hover:bg-[#0f4c3a] text-white p-3.5 rounded-2xl transition-all shadow-md active:translate-y-0.5 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white border border-slate-200 rounded-3xl shadow-2xl max-w-sm w-full overflow-hidden relative transform scale-95 transition-all duration-300" id="auth-modal-card">
+      
+      <!-- Close button -->
+      <button id="close-auth-modal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-colors text-xl font-bold focus:outline-none">✕</button>
+
+      <!-- Headings & Tabs -->
+      <div class="p-6 pb-4 border-b border-slate-100 bg-slate-50/50">
+        <h3 class="text-lg font-serif font-bold text-[#0f4c3a] text-center mb-4">Selamat datang di D'CREATIVZ</h3>
+        <div class="flex border border-slate-200 rounded-xl p-1 bg-white">
+          <button id="auth-tab-login" type="button" class="flex-1 py-2 rounded-lg text-xs font-bold tracking-wide transition-all bg-[#e6f4f0] text-[#0f4c3a]">Masuk</button>
+          <button id="auth-tab-register" type="button" class="flex-1 py-2 rounded-lg text-xs font-bold tracking-wide transition-all hover:bg-slate-50 text-slate-500">Daftar</button>
+        </div>
+      </div>
+
+      <!-- Auth Form -->
+      <form id="auth-form" class="p-6 space-y-4">
+        <!-- Error alert -->
+        <div id="auth-error-alert" class="hidden bg-red-50 text-red-700 text-xs font-semibold p-3 rounded-xl border border-red-200">
+          Silakan lengkapi bidang email dan kata sandi Anda.
+        </div>
+        <!-- Success alert -->
+        <div id="auth-success-alert" class="hidden bg-emerald-50 text-[#126b52] text-xs font-bold p-3 rounded-xl border border-[#126b52]/20">
+          Aksi berhasil diselesaikan! Selamat datang di D'CREATIVZ.
+        </div>
+
+        <div>
+          <label for="auth-email" class="block text-xs font-bold tracking-wide uppercase text-slate-500 mb-1.5">Alamat Email</label>
+          <input type="email" id="auth-email" placeholder="klien@contoh.com" required class="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#126b52]">
+        </div>
+
+        <div>
+          <label for="auth-password" class="block text-xs font-bold tracking-wide uppercase text-slate-500 mb-1.5">Kata Sandi</label>
+          <input type="password" id="auth-password" placeholder="••••••••" required class="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#126b52]">
+        </div>
+
+        <!-- Optional register field: display name -->
+        <div id="auth-register-name-div" class="hidden">
+          <label for="auth-name" class="block text-xs font-bold tracking-wide uppercase text-slate-500 mb-1.5">Nama Lengkap Anda (Opsional)</label>
+          <input type="text" id="auth-name" placeholder="Contoh: Ibu Mega" class="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#126b52]">
+        </div>
+
+        <button type="submit" id="auth-submit-btn-modal" class="w-full bg-[#126b52] hover:bg-[#0f4c3a] text-white py-3.5 px-4 rounded-xl text-sm font-bold tracking-wide transition-all shadow-md active:translate-y-0.5">
+          Masuk
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Checkout / Booking Modal -->
+  <div id="checkout-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white border border-slate-200 rounded-3xl shadow-2xl max-w-md w-full overflow-hidden relative transform scale-95 transition-all duration-300" id="checkout-modal-card">
+      
+      <!-- Close button -->
+      <button id="close-checkout-modal-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition-colors text-xl font-bold focus:outline-none">✕</button>
+
+      <!-- Form View -->
+      <div id="checkout-form-container">
+        <!-- Headings -->
+        <div class="p-6 pb-4 border-b border-slate-100 bg-slate-50/50">
+          <h3 class="text-lg font-serif font-bold text-[#0f4c3a] text-center">📅 Lengkapi Pemesanan Anda</h3>
+          <p class="text-xs text-slate-500 text-center mt-1">Amankan tanggal istimewa perayaan Anda bersama D'CREATIVZ</p>
+        </div>
+
+        <form id="checkout-form" class="p-6 space-y-4">
+          <!-- Error alert -->
+          <div id="checkout-error-alert" class="hidden bg-red-50 text-red-700 text-xs font-semibold p-3 rounded-xl border border-red-200">
+            Harap lengkapi semua data bidang formulir yang diperlukan.
+          </div>
+
+          <!-- Selected package & price detail presentation -->
+          <div class="bg-emerald-50/40 border border-emerald-900/5 rounded-2xl p-4 space-y-2">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">Konsep Terpilih</span>
+                <span id="checkout-pkg-name" class="text-sm font-bold text-[#0f4c3a] block">Premium Cultural Package</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400 block">Total Investasi</span>
+                <span id="checkout-pkg-price" class="text-sm font-black text-[#0f4c3a] block">IDR 15,000,000</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input: Event Date -->
+          <div>
+            <label for="checkout-event-date" class="block text-xs font-bold tracking-wide uppercase text-slate-500 mb-1.5">Tanggal Acara <span class="text-red-500">*</span></label>
+            <input type="date" id="checkout-event-date" required class="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#126b52] transition-all">
+          </div>
+
+          <!-- Input: Payment Method -->
+          <div>
+            <label for="checkout-payment-method" class="block text-xs font-bold tracking-wide uppercase text-slate-500 mb-1.5">Metode Pembayaran <span class="text-red-500">*</span></label>
+            <select id="checkout-payment-method" required class="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#126b52] transition-all">
+              <option value="" disabled selected>-- Pilih Metode --</option>
+              <option value="Transfer Bank">Transfer Bank (BCA / Mandiri / BNI)</option>
+              <option value="E-Wallet">E-Wallet (GoPay / OVO / Dana / LinkAja)</option>
+              <option value="Pembayaran QRIS">Pembayaran QRIS Instan</option>
+            </select>
+          </div>
+
+          <button type="submit" id="checkout-submit-btn-modal" class="w-full bg-[#126b52] hover:bg-[#0f4c3a] text-white py-3.5 px-4 rounded-xl text-sm font-bold tracking-wide transition-all shadow-md active:translate-y-0.5 mt-2 flex items-center justify-center gap-2">
+            <span>🔒</span> Konfirmasi & Amankan Slot
+          </button>
+
+          <p class="text-[10px] text-slate-400 text-center">Dengan menjadwal, slot konsultasi Anda akan diamankan sementara selama 24 jam.</p>
+        </form>
+      </div>
+
+      <!-- Success Invoice Screen -->
+      <div id="checkout-success-view" class="p-6 text-center space-y-6 hidden">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center text-3xl mx-auto shadow-md">
+          ✓
+        </div>
+        <div class="space-y-1">
+          <h3 class="text-lg font-serif font-bold text-[#0f4c3a]">Pemesanan Berhasil Dikonfirmasi!</h3>
+          <p class="text-xs text-slate-500">Rincian detail acara kustom Anda telah resmi terdaftar.</p>
+        </div>
+
+        <!-- Invoice Receipt -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left divide-y divide-slate-100 font-mono text-xs text-slate-600 space-y-3">
+          <div class="flex justify-between items-center pb-2">
+            <span class="font-bold text-slate-400 uppercase">KODE TAGIHAN</span>
+            <span class="font-extrabold text-[#0f4c3a] bg-emerald-100/60 px-2.5 py-1 rounded-md" id="success-invoice-code">INV-CREATIVZ-XXXXX</span>
+          </div>
+          <div class="flex justify-between py-2">
+            <span>Konsep Terpilih</span>
+            <span class="text-slate-800 font-bold text-right" id="success-package-name">Premium Cultural Package</span>
+          </div>
+          <div class="flex justify-between py-2">
+            <span>Tanggal Acara</span>
+            <span class="text-slate-800 font-bold" id="success-event-date">June 20, 2026</span>
+          </div>
+          <div class="flex justify-between py-2">
+            <span>Metode Pembayaran</span>
+            <span class="text-slate-800 font-bold" id="success-payment-method">Transfer Bank</span>
+          </div>
+          <div class="flex justify-between pt-2">
+            <span class="font-bold text-slate-700">Total Investasi</span>
+            <span class="text-[#0f4c3a] font-extrabold text-sm" id="success-total-price">IDR 15,000,000</span>
+          </div>
+        </div>
+
+        <div class="pt-1 text-slate-500 text-[11px] leading-relaxed">
+          Staf administrasi representatif kami akan segera menghubungi Anda melalui email <span id="success-user-email" class="italic font-bold text-slate-700">client@example.com</span> untuk menyelesaikan administrasi berikutnya!
+        </div>
+
+        <button id="close-success-btn" class="w-full bg-[#126b52] hover:bg-[#0f4c3a] text-white py-3 rounded-xl text-xs font-bold transition-all shadow-inner">
+          Selesai & Kembali ke Studio
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- High-Contrast Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+      <p class="text-xs sm:text-sm font-medium text-slate-300">Layanan Penataan Acara Budaya D'CREATIVZ • Bangka Belitung, Indonesia</p>
+      <p class="text-[11px] text-slate-500">© 2026 D'CREATIVZ. Didukung oleh Gemini. Kalkulasi konsep dekorasi resmi.</p>
+    </div>
+  </footer>
+
+<script type="importmap">
+  {
+    "imports": {
+      "@google/genai": "https://esm.sh/@google/genai@^0.7.0",
+      "marked": "https://esm.sh/marked@^15.0.7"
+    }
+  }
+</script>
+
+<script type="module" src="/index.ts"></script>
+</body>
+</html>
